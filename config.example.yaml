@@ -1,0 +1,30 @@
+# gopass-bw-sync config. Default location:
+#   Linux:   ~/.config/gopass-bw-sync/config.yaml (or $XDG_CONFIG_HOME/gopass-bw-sync/config.yaml)
+#   macOS:   ~/Library/Application Support/gopass-bw-sync/config.yaml
+#   Windows: %APPDATA%\gopass-bw-sync\config.yaml
+# or --config <path>, or $GOPASS_BW_SYNC_CONFIG. No secrets belong here.
+
+gopass:
+  binary: gopass            # a name on PATH or a full path
+
+bitwarden:
+  binary: bw                # on Windows prefer the standalone bw.exe from Bitwarden over the npm bw.cmd wrapper (not tested)
+  # The sync refuses to run when bw is logged in to another server. Recommended.
+  # server: https://vault.example.invalid
+
+# One gopass folder -> one Bitwarden folder. A folder belongs to one mapping only; sources must not overlap.
+mappings:
+  - source: dev/
+    folder: gopass/dev
+    exclude:
+      - "dev/ci/**"         # * within one path segment, ** across segments
+
+# Which gopass keys go to which Bitwarden login part. Matched case-insensitively; the defaults are shown.
+fields:
+  username: [username, user, login]
+  url: [url, website, uri]  # every match becomes a URI
+  totp: [otp, totp]         # an otpauth:// URI or a base32 secret
+  hidden: [api_key, token]  # other keys listed here become hidden fields, the rest text fields
+
+# A mirror whose gopass entry is gone: trash (Bitwarden keeps it 30 days) or keep (only a warning).
+onDelete: trash
