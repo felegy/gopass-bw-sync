@@ -135,13 +135,17 @@ jobs:
             tar -tzf "${name}.tar.gz"
           fi
 
+      # Only a release needs the packages. Uploading them on every push would fill the account's artifact storage, which
+      # private repositories share.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
           name: package-${{ matrix.rid }}
           path: |
             gopass-bw-sync-*-${{ matrix.rid }}.tar.gz
             gopass-bw-sync-*-${{ matrix.rid }}.zip
           if-no-files-found: error
+          retention-days: 7
 
   release:
     needs: build
