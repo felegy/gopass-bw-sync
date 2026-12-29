@@ -172,9 +172,11 @@ jobs:
             echo "file=${name}.tar.gz" >> "$GITHUB_OUTPUT"
           fi
 
+      # GitHub does not store attestations for private repositories of a user account: there SHA256SUMS of the release
+      # is the check. They come back by themselves when the repository is public.
       # The Sigstore transparency log sometimes answers "error creating tlog entry (500)": up to 3 attempts.
       - name: Attest the package (attempt 1)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') && !github.event.repository.private
         id: attest-1
         continue-on-error: true
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
