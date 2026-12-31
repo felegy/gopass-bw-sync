@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>gopass-bw-sync</AssemblyName>
     <RootNamespace>GopassBwSync</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
 
     <!-- Native AOT: one self-contained binary per platform, no .NET runtime needed -->
     <PublishAot>true</PublishAot>
